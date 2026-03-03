@@ -1,0 +1,5 @@
+Office Gallery Images Check
+===========================
+ID: 6 | Caption:  | Loc: 0 | Path: images/office_gallery/gallery_699f3ca31d555.jpeg
+ID: 14 | Caption:  | Loc: 0 | Path: images/office_gallery/gallery_699fd6b3b622c.avif
+ID: 15 | Caption:  | Loc: 6 | Path: images/office_gallery/gallery_699fd6de2e51a.jpg

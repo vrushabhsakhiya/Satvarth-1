@@ -1,0 +1,20 @@
+# Database
+admin/database.sqlite
+admin/logs.sqlite
+
+# Config Files (Uncomment if you want to keep them local only)
+# email-config.php
+# mail-config.php
+# admin/config.php
+
+# PHP logs
+*.log
+error_log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/

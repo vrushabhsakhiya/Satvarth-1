@@ -1,0 +1,15 @@
+# --- AUTOMATIC ADMIN SECURITY ---
+
+# Protect all files in this directory by default, only allowing .php and assets
+<FilesMatch "\.(sqlite|sqlite3|db|log|bak|sql|md|txt|json)$">
+    Order allow,deny
+    Deny from all
+    Require all denied
+</FilesMatch>
+
+# Explicitly protect the config file
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+    Require all denied
+</Files>

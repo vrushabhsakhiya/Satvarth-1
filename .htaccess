@@ -1,0 +1,129 @@
+# ErrorDocument 404 /satvarth/error-404.php
+ErrorDocument 404 /error-404.php
+
+# --- AUTOMATIC SECURITY SUITE ---
+
+# 1. Prevent Directory Listing
+Options -Indexes
+
+# 2. Block sensitive file types
+<FilesMatch "\.(sqlite|sqlite3|db|log|bak|config|sql|php_history|sh|inc|swp|dist|env|ini|json|json_bak|md|git|gitignore|yml|yaml|txt)$">
+    Order allow,deny
+    Deny from all
+    Require all denied
+</FilesMatch>
+
+# 3. Specifically block access to configuration files
+<FilesMatch "(config|mail-config|email-config)\.php$">
+    Order allow,deny
+    Deny from all
+    Require all denied
+</FilesMatch>
+
+# 4. Prevent access to hidden files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+    Require all denied
+</FilesMatch>
+
+# 5. Security Headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# --- END AUTOMATIC SECURITY SUITE ---
+
+
+# --- SEO FRIENDLY URLS ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # RewriteBase / 
+    # Use relative paths for substitutions so it works in both root and subfolders
+
+    # 1. Remove .php extension from URLs
+    # RewriteCond %{REQUEST_FILENAME} !-d
+    # RewriteCond %{REQUEST_FILENAME}\.php -f
+    # RewriteRule ^([^\/]+)\/?$ $1.php [L]
+
+    # 2. Blog Rewrite
+    RewriteRule ^blog/post/([a-zA-Z0-9_-]+)/?$ blog-detail.php?slug=$1 [L,QSA]
+    
+    # 2.1 Blog Category
+    RewriteRule ^blog/category/([^/]+)/?$ blog.php?cat=$1 [B,L,QSA]
+
+    # 3. Service Rewrite
+    RewriteRule ^service/([a-zA-Z0-9_-]+)/?$ service-detail.php?slug=$1 [L,QSA]
+
+    # 4. Industry Rewrite
+    RewriteRule ^industry/([a-zA-Z0-9+%-]+)/?$ industry.php?cat=$1 [L,QSA]
+
+    # 5. Case Study Rewrite
+    RewriteRule ^case-study/([a-zA-Z0-9_-]+)/?$ case-study-detail.php?slug=$1 [L,QSA]
+
+</IfModule>
+# --- END SEO FRIENDLY URLS ---
+
+# --- PERFORMANCE & SPEED SUITE ---
+<IfModule mod_lsapi.c>
+    # LiteSpeed specific performance
+    php_value memory_limit 512M
+    php_value upload_max_filesize 128M
+    php_value post_max_size 128M
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Cache Control for CDN & Browser
+    <FilesMatch "\.(ico|pdf|flv|jpg|jpeg|png|gif|webp|js|css|swf)$">
+        Header set Cache-Control "max-age=2592000, public"
+    </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+    # Compress HTML, CSS, JavaScript, Text, XML and fonts
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
+    AddOutputFilterByType DEFLATE application/x-font
+    AddOutputFilterByType DEFLATE application/x-font-opentype
+    AddOutputFilterByType DEFLATE application/x-font-otf
+    AddOutputFilterByType DEFLATE application/x-font-truetype
+    AddOutputFilterByType DEFLATE application/x-font-ttf
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE font/opentype
+    AddOutputFilterByType DEFLATE font/otf
+    AddOutputFilterByType DEFLATE font/ttf
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE image/x-icon
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType font/truetype "access plus 1 year"
+    ExpiresByType font/opentype "access plus 1 year"
+</IfModule>
+# --- END PERFORMANCE & SPEED SUITE ---
+
+# Allow access to robots.txt if it exists
+<Files "robots.txt">
+    Allow from all
+</Files>

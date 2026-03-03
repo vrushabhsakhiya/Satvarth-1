@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /email-config.php
+Disallow: /mail-config.php
+Disallow: /maintenance.php
+Disallow: /error-404.php
+Disallow: /coming-soon.php
+
+# Sitemap
+Sitemap: https://www.satvarth.com/sitemap.xml
